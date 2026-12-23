@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: cortex-rag-backend
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+cohere:
+  api-key: ${COHERE_API_KEY:}
+  base-url: ${COHERE_BASE_URL:https://api.cohere.com}
+  chat-model: ${COHERE_CHAT_MODEL:command-a-03-2025}
+  embed-model: ${COHERE_EMBED_MODEL:embed-v4.0}
+  rerank-model: ${COHERE_RERANK_MODEL:rerank-v3.5}
+
+rag:
+  storage-path: ${RAG_STORAGE_PATH:./data/vector-store.json}
+  chunk-size: ${RAG_CHUNK_SIZE:900}
+  chunk-overlap: ${RAG_CHUNK_OVERLAP:180}
+  hybrid-top-k: ${RAG_HYBRID_TOP_K:15}
+  rerank-top-n: ${RAG_RERANK_TOP_N:5}
+  min-rerank-score: ${RAG_MIN_RERANK_SCORE:0.15}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+logging:
+  level:
+    com.cortexrag: INFO
