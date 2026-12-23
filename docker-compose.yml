@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cortex-rag-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - COHERE_CHAT_MODEL=${COHERE_CHAT_MODEL:-command-a-03-2025}
+      - COHERE_EMBED_MODEL=${COHERE_EMBED_MODEL:-embed-v4.0}
+      - COHERE_RERANK_MODEL=${COHERE_RERANK_MODEL:-rerank-v3.5}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      - RAG_STORAGE_PATH=/app/data/vector-store.json
+    volumes:
+      - cortex_rag_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+    container_name: cortex-rag-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  cortex_rag_data:

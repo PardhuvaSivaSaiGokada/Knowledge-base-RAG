@@ -1,0 +1,26 @@
+# Environment
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Java / Maven
+backend/target/
+*.jar
+*.war
+*.class
+.idea/
+*.iml
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local persistent vector store data
+data/
+backend/data/
+
+# OS
+.DS_Store
+Thumbs.db
